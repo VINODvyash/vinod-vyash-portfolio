@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Vinod Vyash — QA, Python, Django, and software testing projects.">
+  <meta name="description" content="Portfolio of Vinod Vyash: Python and Django backend, payment integration, test automation and CI.">
   <title>Vinod Vyash | QA & Python Portfolio</title>
   <style>
     :root {
@@ -56,6 +56,17 @@
     .contact { background: linear-gradient(120deg, #14243a, #111a2e); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 5vw, 42px); }
     footer { border-top: 1px solid var(--line); color: var(--muted); padding: 26px 0 36px; font-size: .9rem; }
     .smallnote { font-size: .85rem; color: var(--muted); }
+    .wide { grid-column: 1 / -1; }
+    .points { margin: 0 0 8px; padding-left: 18px; color: var(--muted); font-size: .94rem; }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .flow { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; }
+    .flow li { counter-increment: step; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #10182a; }
+    .flow li::before { content: counter(step); color: var(--accent); font-weight: 750; }
+    .flow strong { display: block; }
+    .flow span { color: var(--muted); font-size: .86rem; }
+    pre { overflow-x: auto; background: #0a1122; border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: .82rem; }
+    .grid > * { min-width: 0; }
+    @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } }
     @media (max-width: 700px) {
       .wrap { width: min(100% - 28px, var(--max)); }
       nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
@@ -72,6 +83,7 @@
       <a class="brand" href="#home">VINOD<span>.</span></a>
       <div class="navlinks">
         <a href="#projects">Projects</a>
+        <a href="#architecture">Architecture</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -81,9 +93,9 @@
 
   <main>
     <section class="hero wrap" id="home">
-      <div class="eyebrow">QA • Python • Django</div>
+      <div class="eyebrow">Python • Django REST • Test automation</div>
       <h1>Building reliable software.<br><span>Testing what matters.</span></h1>
-      <p class="intro">I'm Vinod Vyash, a software professional focused on quality assurance and Python backend development. I enjoy turning requirements into clear test cases, investigating failures, and building practical applications.</p>
+      <p class="intro">I'm Vinod Vyash, a Python backend developer and QA automation engineer. I build REST APIs with Django REST Framework, and I care about tests, security and deployment as much as features.</p>
       <div class="actions">
         <a class="button primary" href="#projects">Explore my projects</a>
         <a class="button" href="https://github.com/VINODvyash" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
@@ -94,39 +106,105 @@
     <section class="wrap" id="projects">
       <div class="section-head">
         <h2>Selected projects</h2>
-        <p>Hands-on work across backend development and software testing. Project status is shown clearly.</p>
+        <p>Each card links to the code and states what is finished and what is not.</p>
       </div>
       <div class="grid">
-        <article class="card">
-          <div class="status">Backend project</div>
-          <h3>FlatDekhao</h3>
-          <p>A rental-property platform built with Django REST Framework. The backend includes user roles, property listings, filtering, favorites, and owner-focused endpoints.</p>
-          <div class="tagrow"><span class="tag">Python</span><span class="tag">Django REST Framework</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">JWT</span></div>
-          <a class="textlink" href="https://github.com/VINODvyash" target="_blank" rel="noopener noreferrer">View GitHub profile for project code ↗</a>
+        <article class="card wide">
+          <div class="status">Featured · ready to deploy</div>
+          <h3>Pandit Ji Puja Booking</h3>
+          <p>A marketplace for booking a priest for a puja: customers choose by expertise, pick a time, pay online and get updates. Built with separate screens for customers, priests and the business owner.</p>
+          <ul class="points"><li>A database unique constraint on priest and 30-minute slot stops double booking</li><li>Razorpay checkout with signature checks, webhooks, reconciliation and refunds</li><li>Outbox and background worker for messages and refunds</li><li>99 automated tests; CI starts the production stack and checks it over HTTPS</li></ul>
+          <div class="tagrow"><span class="tag">Django 5.2</span><span class="tag">DRF</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">React</span><span class="tag">Razorpay</span><span class="tag">Docker</span><span class="tag">Caddy</span><span class="tag">GitHub Actions</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/pandit_ji_puja_booking" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </article>
         <article class="card">
-          <div class="status">In progress</div>
-          <h3>AI Test Failure Analyser</h3>
-          <p>A learning project exploring how AI can help interpret automated test failures, summarize useful evidence, and make debugging more understandable.</p>
-          <div class="tagrow"><span class="tag">Python</span><span class="tag">Pytest</span><span class="tag">Test analysis</span><span class="tag">AI-assisted debugging</span></div>
-          <a class="textlink" href="https://github.com/VINODvyash" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>
+          <div class="status">Backend · hardening in review</div>
+          <h3>FlatDekhao</h3>
+          <p>A rental property API with user roles, listings, filtering, favourites, inquiries and owner endpoints.</p>
+          <ul class="points"><li>Security and API bug fixes, open as a pull request</li><li>PostgreSQL, Docker, CI, 137 tests and Prometheus with Grafana on the monitoring branch, not yet merged</li></ul>
+          <div class="tagrow"><span class="tag">Django REST Framework</span><span class="tag">JWT</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/FlatDekhao-Backend" target="_blank" rel="noopener noreferrer">Repository ↗</a> <a class="textlink" href="https://github.com/VINODvyash/FlatDekhao-Backend/tree/feat/monitoring-and-devops" target="_blank" rel="noopener noreferrer">Monitoring branch ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="status">Testing tool · v2</div>
+          <h3>AI Test Failure Analyzer</h3>
+          <p>A pytest plugin that turns a failing test, Playwright or plain pytest, into a bug report that is ready to file.</p>
+          <ul class="points"><li>Stable fingerprint per failure removes duplicates and tracks flaky tests</li><li>Works offline with rules; optional Gemini diagnosis with fallback</li><li>Redacts secrets and emails before saving or sharing</li></ul>
+          <div class="tagrow"><span class="tag">Python</span><span class="tag">pytest plugin</span><span class="tag">Playwright</span><span class="tag">Gemini API</span><span class="tag">GitHub Actions</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/ai-test-failure-analyzer" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="status">Auth service</div>
+          <h3>Django Login</h3>
+          <p>A Django REST Framework authentication service with a layered structure.</p>
+          <ul class="points"><li>JWT login, registration and profile APIs with API tests</li><li>Docker Compose with PostgreSQL, Redis and nginx</li></ul>
+          <div class="tagrow"><span class="tag">DRF</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">nginx</span><span class="tag">Docker</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/django_login" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="status">Automation</div>
+          <h3>End-to-end test scripts</h3>
+          <p>Browser automation practice against demo shops.</p>
+          <ul class="points"><li>Playwright: order flow, tables, shadow DOM, frames, alerts and mouse actions</li><li>Selenium with Java: registration, login and link navigation</li></ul>
+          <div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium</span><span class="tag">Python</span><span class="tag">Java</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/playwright-e2e-demo-shop" target="_blank" rel="noopener noreferrer">Playwright ↗</a> <a class="textlink" href="https://github.com/VINODvyash/selenium-automation-script" target="_blank" rel="noopener noreferrer">Selenium ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="status">API project</div>
+          <h3>Creative Automation Tool</h3>
+          <p>An API that builds many marketing images from one background and logo.</p>
+          <ul class="points"><li>JWT-protected endpoints, image compositing with Pillow, ZIP download</li></ul>
+          <div class="tagrow"><span class="tag">Django REST Framework</span><span class="tag">Pillow</span><span class="tag">JWT</span></div>
+          <div class="links"><a class="textlink" href="https://github.com/VINODvyash/creative-automation-tool" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
         </article>
       </div>
-      <p class="smallnote">Add direct repository links to each project card once the repositories are public.</p>
+    </section>
+
+    <section class="wrap" id="architecture">
+      <div class="section-head">
+        <h2>How the booking platform works</h2>
+        <p>The main engineering decisions in Pandit Ji Puja Booking.</p>
+      </div>
+      <ol class="flow" aria-label="Booking flow">
+        <li><strong>React site</strong><span>Picks puja, priest and free slot</span></li>
+        <li><strong>Django API</strong><span>Recalculates price, locks the slot for a limited time</span></li>
+        <li><strong>Razorpay</strong><span>Signed checkout and webhook confirm the money</span></li>
+        <li><strong>PostgreSQL</strong><span>Booking, payment and slot lock change in one transaction</span></li>
+        <li><strong>Worker</strong><span>Sends messages, retries refunds, reconciles, backs up</span></li>
+      </ol>
+      <div class="grid">
+        <div class="card">
+          <h3>No double booking</h3>
+          <p>The rule lives in the database, so two requests at the same moment cannot both win.</p>
+          <pre><code>UniqueConstraint(
+    fields=["pandit", "unit"],
+    name="one_lock_per_pandit_unit",
+    nulls_distinct=False)</code></pre>
+        </div>
+        <div class="card">
+          <h3>Failure cases handled</h3>
+          <ul class="points">
+            <li>Browser closes after paying: the worker asks Razorpay and finishes the booking</li>
+            <li>Payment arrives after the slot is gone: automatic refund</li>
+            <li>Refund call fails: retried, then shown to the owner</li>
+          </ul>
+          <p class="smallnote">Payments are tested against a simulated gateway. The app is not yet running live.</p>
+        </div>
+      </div>
     </section>
 
     <section class="wrap" id="skills">
       <div class="section-head">
         <h2>Skills & tools</h2>
-        <p>Practical areas I’m developing and applying through projects and interview preparation.</p>
+        <p>Tools used in the projects above.</p>
       </div>
       <div class="skillgrid">
-        <div class="skill"><strong>Quality Assurance</strong><span>Test cases, functional testing, defect reporting, regression testing</span></div>
-        <div class="skill"><strong>Automation & API</strong><span>Python, Pytest, Selenium, Postman</span></div>
-        <div class="skill"><strong>Backend development</strong><span>Django REST Framework, REST APIs, JWT</span></div>
-        <div class="skill"><strong>Data & databases</strong><span>SQL, PostgreSQL</span></div>
-        <div class="skill"><strong>Development workflow</strong><span>Git, GitHub, Docker</span></div>
-        <div class="skill"><strong>Debugging</strong><span>Reproducing issues, reviewing test output, documenting findings</span></div>
+        <div class="skill"><strong>Backend</strong><span>Python, Django, Django REST Framework, JWT, role-based access</span></div>
+        <div class="skill"><strong>Data</strong><span>PostgreSQL, MongoDB, transactions, constraints, migrations</span></div>
+        <div class="skill"><strong>Payments &amp; integrations</strong><span>Razorpay orders, webhooks, refunds; WhatsApp notifications</span></div>
+        <div class="skill"><strong>Testing</strong><span>pytest, API tests, Playwright, Selenium, Postman, test cases and defect reports</span></div>
+        <div class="skill"><strong>DevOps</strong><span>Docker Compose, GitHub Actions, Caddy and nginx, health checks, backups</span></div>
+        <div class="skill"><strong>Frontend</strong><span>React, Vite, Tailwind CSS</span></div>
       </div>
     </section>
 
